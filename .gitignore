@@ -3,6 +3,6 @@
 content/
 
 # Local temp files
-site/_tmp*
+_tmp*
 .DS_Store
 Thumbs.db

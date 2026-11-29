@@ -4,7 +4,15 @@
 
   // The academy's WhatsApp number (016-832 1382), in international format without "+".
   var WA_NUMBER = '60168321382';
-  var DEFAULT_MSG = "Hi GBTA! I'd like to know more about your courses.";
+  // Text used in WhatsApp/email messages, per page language (<html lang="...">)
+  var STRINGS = {
+    en: { def: "Hi GBTA! I'd like to know more about your courses.", intro: "Hi GBTA! I'd like to enquire about a course.",
+          name: 'Name', phone: 'Phone', course: 'Course', about: 'About me', start: 'Preferred start', subject: 'Course enquiry' },
+    ms: { def: 'Hai GBTA! Saya ingin tahu lebih lanjut tentang kursus anda.', intro: 'Hai GBTA! Saya ingin bertanya tentang kursus.',
+          name: 'Nama', phone: 'Telefon', course: 'Kursus', about: 'Tentang saya', start: 'Ingin mula', subject: 'Pertanyaan kursus' }
+  };
+  var L = STRINGS[(document.documentElement.lang || 'en').slice(0, 2)] || STRINGS.en;
+  var DEFAULT_MSG = L.def;
 
   function waLink(message) {
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message || DEFAULT_MSG);
@@ -84,16 +92,16 @@
 
     var buildMessage = function () {
       var d = new FormData(form);
-      var lines = ["Hi GBTA! I'd like to enquire about a course.", ''];
+      var lines = [L.intro, ''];
       var add = function (label, key) {
         var v = (d.get(key) || '').toString().trim();
         if (v) lines.push(label + ': ' + v);
       };
-      add('Name', 'name');
-      add('Phone', 'phone');
-      add('Course', 'course');
-      add('About me', 'background');
-      add('Preferred start', 'start');
+      add(L.name, 'name');
+      add(L.phone, 'phone');
+      add(L.course, 'course');
+      add(L.about, 'background');
+      add(L.start, 'start');
       var msg = (d.get('message') || '').toString().trim();
       if (msg) lines.push('', msg);
       return lines.join('\n');
@@ -109,7 +117,7 @@
     if (emailBtn) {
       emailBtn.addEventListener('click', function () {
         if (!form.reportValidity()) return;
-        var subject = 'Course enquiry' + (courseSelect && courseSelect.value ? ': ' + courseSelect.value : '');
+        var subject = L.subject + (courseSelect && courseSelect.value ? ': ' + courseSelect.value : '');
         window.location.href = 'mailto:gloriabeautyacademy@gmail.com?subject=' +
           encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildMessage());
       });

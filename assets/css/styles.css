@@ -132,6 +132,13 @@ small { font-size: .85em; }
 .site-nav a:not(.btn):hover { background: var(--blush-100); color: var(--crimson); }
 .site-nav a[aria-current="page"] { color: var(--crimson); background: var(--blush-100); }
 
+.header-tools { display: flex; align-items: center; gap: .5rem; }
+.lang-switch {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 40px; padding: 0 .75rem;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  color: var(--ink-2); font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-decoration: none;
+}
+.lang-switch:hover { border-color: var(--crimson); color: var(--crimson); }
 .nav-toggle {
   display: none; align-items: center; justify-content: center;
   width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 12px;

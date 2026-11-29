@@ -12,6 +12,9 @@ Website for **Gloria Beauty Training Academy** (GBTA): https://gloriabta.com
   international.html  International students: steps, fees, life in Sabah
   gallery.html        15 photos + 3 vertical video reels
   404.html            "Page not found" page
+  ms/                 Bahasa Malaysia pages (generated, see below)
+  i18n/ms.json        English → BM wording
+  tools/              i18n_build.py (builds ms/), i18n_extract.py
   sitemap.xml, robots.txt
   contact.html        Enquiry form (opens WhatsApp/email), address, map
   assets/css/styles.css
@@ -46,6 +49,16 @@ then visit http://localhost:8000.
 - **Missing facts:** fees, intakes, durations, language and hours are deliberately left off the site (asked on WhatsApp). They're tracked in `content/OPEN-QUESTIONS.md`. If you add one, the `.tbc` style (gold dashed box) is still available for marking unconfirmed text.
 - **Videos:** short clips are hosted on the site in `assets/video/` (compressed to 540px wide with ffmpeg, plus a `-poster.jpg` frame). They load only when someone presses play. Longer videos are better on YouTube: copy the `data-yt="EhpMSFPT5jU"` block in `gallery.html` and change the video ID.
 - **WhatsApp number:** set once in `assets/js/main.js` (`WA_NUMBER`). The `wa.me/60168321382` links in the HTML are the fallback when JavaScript is off.
+
+## Bahasa Malaysia version (`ms/`)
+
+The BM pages in `ms/` are **generated** from the English pages. Don't edit them by hand.
+
+1. Edit the English page (e.g. `courses.html`).
+2. Run `python3 tools/i18n_build.py`.
+3. If it lists untranslated text, add the BM wording to `i18n/ms.json` (`"strings"`: English → BM; `"keep"`: text that stays the same, like phone numbers) and run it again.
+
+The script also keeps the EN | BM switch, the language tags for Google and the sitemap in sync.
 
 ## Shared header and footer
 

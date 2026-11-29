@@ -91,7 +91,7 @@ def sync_english(page, s):
     path = '' if page == 'index.html' else page
     if 'class="lang-switch"' not in s:
         s = s.replace('<div class="header-tools">\n',
-                      '<div class="header-tools">\n      ' + switch('ms/' + page, 'ms', 'Bahasa Malaysia', 'BM') + '\n', 1)
+                      '<div class="header-tools">\n      ' + switch('ms/' + ('' if page == 'index.html' else page), 'ms', 'Bahasa Malaysia', 'BM') + '\n', 1)
     if 'hreflang="ms"' not in s.split('</head>')[0]:
         canon = f'  <link rel="canonical" href="{DOMAIN}{path}">\n'
         s = s.replace(canon, canon + hreflang(path), 1)
@@ -106,7 +106,7 @@ def build_ms(page, s, table, missing):
     out = ''.join(t.out)
     out = out.replace('<html lang="en">', '<html lang="ms">', 1)
     out = re.sub(r'(href|src|poster)="(assets/[^"]*)"', r'\1="../\2"', out)
-    out = re.sub(r'<a class="lang-switch"[^>]*>BM</a>', switch('../' + page, 'en', 'English', 'EN'), out)
+    out = re.sub(r'<a class="lang-switch"[^>]*>BM</a>', switch('../' + ('' if page == 'index.html' else page), 'en', 'English', 'EN'), out)
     out = out.replace(f'<link rel="canonical" href="{DOMAIN}{path}">', f'<link rel="canonical" href="{DOMAIN}ms/{path}">', 1)
     out = out.replace(f'<meta property="og:url" content="{DOMAIN}{path}">', f'<meta property="og:url" content="{DOMAIN}ms/{path}">', 1)
     out = out.replace('<meta property="og:type" content="website">',

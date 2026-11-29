@@ -1,0 +1,8 @@
+# Private working material: internal notes, old-site archive, original photos/videos.
+# Keep it on your computer (or a separate PRIVATE repo); it must not be published.
+content/
+
+# Local temp files
+site/_tmp*
+.DS_Store
+Thumbs.db

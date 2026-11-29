@@ -3,7 +3,7 @@ import sys, json, glob, os, re
 from html.parser import HTMLParser
 
 PAGES = ['index.html', 'courses.html', 'about.html', 'international.html', 'gallery.html', 'contact.html']
-ATTRS = {'alt', 'aria-label', 'title', 'placeholder', 'data-wa'}
+ATTRS = {'alt', 'aria-label', 'title', 'placeholder', 'data-wa', 'label'}  # keep in sync with i18n_build.py
 META = {'description', 'og:title', 'og:description'}
 
 class X(HTMLParser):

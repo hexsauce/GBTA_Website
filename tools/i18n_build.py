@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = 'https://gloriabta.com/'
-PAGES = ['index.html', 'courses.html', 'about.html', 'international.html', 'gallery.html', 'contact.html']
+PAGES = ['index.html', 'courses.html', 'about.html', 'international.html', 'gallery.html', 'contact.html', 'privacy.html']
 ATTRS = {'alt', 'aria-label', 'title', 'placeholder', 'data-wa', 'label'}
 META = {'description', 'og:title', 'og:description'}
 RAW = ('script', 'style', 'svg')

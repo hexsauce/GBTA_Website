@@ -11,6 +11,7 @@ Website for **Gloria Beauty Training Academy** (GBTA): https://gloriabta.com
   about.html          Story, mission, founder, accreditation strip
   international.html  International students: steps, fees, life in Sabah
   gallery.html        15 photos + 3 vertical video reels
+  privacy.html        Privacy policy (needed for Facebook ads); update it if a tracker such as Meta Pixel is added
   404.html            "Page not found" page
   ms/                 Bahasa Malaysia pages (generated, see below)
   i18n/ms.json        English → BM wording
@@ -62,7 +63,7 @@ The script also keeps the EN | BM switch, the language tags for Google and the s
 
 ## Shared header and footer
 
-Every page carries its own copy of the header, footer and icon set. To change the menu or contact details, edit all six pages (a find-and-replace across `*.html` is easiest).
+Every page carries its own copy of the header, footer and icon set. To change the menu or contact details, edit every page (a find-and-replace across `*.html` is easiest).
 
 ## Publishing (GitHub Pages + gloriabta.com)
 
